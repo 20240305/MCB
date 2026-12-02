@@ -31,7 +31,7 @@ a {
     align-items: center;
     height: 36px;
     background-color: var(--blue);
-    color: #2d1e1e;
+    color: #fff;
     font-size: 13px;
     overflow: hidden;
 }
@@ -258,7 +258,7 @@ a {
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 18px;
-    min-height: 640px;
+    min-height: 950px;
 }
 
 .subtabs {
@@ -479,10 +479,18 @@ a {
 .stats-list li,
 .entry-stats li {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     padding: 5px 0;
     color: var(--muted);
     font-size: 13px;
+}
+
+.visit-counter {
+    display: block;
+    height: 30px;
+    width: auto;
+    image-rendering: pixelated;
 }
 
 .stats-list b,

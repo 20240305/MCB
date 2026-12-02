@@ -55,6 +55,32 @@
         }, 3000);
     }
 
+    // 计数图片加载失败时用文字显示具体次数，避免露出破图图标
+    const visitCounter = document.querySelector('.visit-counter');
+    if (visitCounter) {
+        const showCounterFallback = async function () {
+            const fallback = document.createElement('b');
+            fallback.textContent = '-- 次';
+            visitCounter.replaceWith(fallback);
+
+            try {
+                const url = new URL(visitCounter.src);
+                const name = url.pathname.match(/@([^/]+)/);
+                if (!name) return;
+                const res = await fetch(url.origin + '/record/@' + name[1]);
+                const data = await res.json();
+                const num = Number(data.num);
+                if (Number.isFinite(num)) fallback.textContent = num + ' 次';
+            } catch (error) {
+                // 读不到次数时保留占位
+            }
+        };
+        visitCounter.addEventListener('error', showCounterFallback);
+        if (visitCounter.complete && visitCounter.naturalWidth === 0) {
+            showCounterFallback();
+        }
+    }
+
     // 子分支：暂只做选中态，内容后续补充
     document.querySelectorAll('.subtabs').forEach(function (group) {
         group.addEventListener('click', function (event) {
