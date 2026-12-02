@@ -1,44 +1,232 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MCB</title>
     <link rel="stylesheet" href="./index.css">
 </head>
-<body style="background-image: url(http://hbimg.huaban.com/e03b759801c29bc5b8e87050ca702dbc3572b7e923ef5a-4Pazat);background-repeat: no-repeat;background-size: cover;">
-    <h1><p style="text-align: center;">欢迎来到MCB！</p></h1>
-    <div class="navigations">
-        <span style="background-image: url(https://c-ssl.duitang.com/uploads/item/201710/16/20171016163608_RdyUs.png);">
-            <a href="../about/index.html"></a>
-        </span>
-        <span style="background-image: url('https://tse3-mm.cn.bing.net/th/id/OIP-C.gvKYAw94QqIZjSZ-7oJgRwHaEK?w=312&h=180&c=7&r=0&o=5&dpr=1.5&pid=1.7');">
-            <a href="../resources/bear/bear.html"></a>
-        </span>
-        <span style="background-image: url('https://image-assets.soutushenqi.com/upload/1743039066627_mshn.png');">
-            <a href="../resources/index.html"></a>
-        </span>
-        <span>
-            <a href="#"></a>
-        </span>
-        <span>
-            <a href="#"></a>
-        </span>
-        <span>
-            <a href="#"></a>
-        </span>
+<body>
+    <!-- 1. 公告：垂直自动滚动 -->
+    <div class="announcement" aria-label="网站公告">
+        <span class="announcement-label">公告</span>
+        <div class="announcement-viewport">
+            <ul class="announcement-track">
+                <li>欢迎来到 MCB，站点正在重构中，部分功能尚未开放。</li>
+                <li>赞赏支持已上线，可在右侧请站长喝奶茶。</li>
+                <li>在线工具与在线游戏正在筹备，敬请期待。</li>
+                <li>欢迎来到 MCB，站点正在重构中，部分功能尚未开放。</li>
+                <li>赞赏支持已上线，可在右侧请站长喝奶茶。</li>
+                <li>在线工具与在线游戏正在筹备，敬请期待。</li>
+            </ul>
+        </div>
     </div>
-    <!-- <script
-  data-embed-id="5fc05aaf-2f2c-4c84-87a3-367a4692c1ee"
-  data-base-api-url="http://localhost:3001/api/embed"
-  src="http://localhost:3000/embed/anythingllm-chat-widget.min.js"
-></script> -->
-<script
-  data-embed-id="EA05242-JJQMW6P-KPQX8G3-4KTRDKP"
-  data-base-api-url="http://localhost:3001/api|brx-DECF7CB-3YBM5XW-N7TZ3PP-9TD3TCN"
-  src="http://localhost:3000/embed/anythingllm-chat-widget.min.js"
-></script>
+
+    <!-- 2/3/4. 头部：logo、四个入口、登录与设置 -->
+    <header class="topbar">
+        <a class="logo" href="#about" aria-label="回到首页">
+            <img src="../../media/image/resource/resource_logo.jpg" alt="MCB logo">
+            <span class="logo-text">MCB</span>
+        </a>
+        <nav class="entries">
+            <a href="#about" data-view="about" class="active">基础介绍</a>
+            <a href="#tools" data-view="tools">在线工具</a>
+            <a href="#games" data-view="games">在线游戏</a>
+            <a href="#resources" data-view="resources">资源分享</a>
+        </nav>
+        <div class="user-actions">
+            <a href="#" class="user-btn">登录</a>
+            <a href="#" class="user-btn">设置</a>
+        </div>
+    </header>
+
+    <!-- 5. 左右滚动的资讯 + 6. 搜索框 -->
+    <div class="subbar">
+        <div class="news-ticker">
+            <span class="news-label">最新</span>
+            <div class="news-viewport">
+                <div class="news-track">
+                    <a href="#">站点完成第一版布局重构，四个入口已就绪</a>
+                    <a href="#">资源分享页轮播与列表内容已接入</a>
+                    <a href="#">在线工具、在线游戏入口已预留</a>
+                    <a href="#">站点完成第一版布局重构，四个入口已就绪</a>
+                    <a href="#">资源分享页轮播与列表内容已接入</a>
+                    <a href="#">在线工具、在线游戏入口已预留</a>
+                </div>
+            </div>
+        </div>
+        <form class="search" onsubmit="return false;">
+            <input type="text" placeholder="搜索站内内容">
+            <button type="submit" aria-label="搜索">
+                <img src="../../media/image/resource/放大镜.png" alt="">
+            </button>
+        </form>
+    </div>
+
+    <main class="page-grid">
+        <!-- 9. 详情内容区：入口与子分支 -->
+        <section class="content">
+
+            <div class="view" data-view="about">
+                <div class="subtabs">
+                    <button class="subtab active" type="button">自我介绍</button>
+                    <button class="subtab" type="button">网站介绍</button>
+                </div>
+                <div class="view-body">
+                    <div class="placeholder-card">
+                        <h2>自我介绍</h2>
+                        <p>这里放站长的自我介绍内容，待补充。</p>
+                    </div>
+                    <div class="placeholder-card">
+                        <h2>网站介绍</h2>
+                        <p>MCB 是一个个人站点，包含基础介绍、在线工具、在线游戏、资源分享四个入口。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view" data-view="tools">
+                <div class="subtabs">
+                    <button class="subtab active" type="button">文本工具</button>
+                    <button class="subtab" type="button">图片工具</button>
+                    <button class="subtab" type="button">开发工具</button>
+                    <button class="subtab" type="button">其他</button>
+                </div>
+                <div class="view-body card-grid">
+                    <a class="tool-card" href="#">
+                        <h3>JSON 格式化</h3>
+                        <p>格式化、压缩与校验 JSON</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                    <a class="tool-card" href="#">
+                        <h3>Base64 编解码</h3>
+                        <p>文本与 Base64 互转</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                    <a class="tool-card" href="#">
+                        <h3>时间戳转换</h3>
+                        <p>时间戳与日期时间互转</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                    <a class="tool-card" href="#">
+                        <h3>图片压缩</h3>
+                        <p>本地压缩，不上传服务器</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="view" data-view="games">
+                <div class="subtabs">
+                    <button class="subtab active" type="button">休闲</button>
+                    <button class="subtab" type="button">益智</button>
+                    <button class="subtab" type="button">其他</button>
+                </div>
+                <div class="view-body card-grid">
+                    <a class="tool-card" href="#">
+                        <h3>游戏位 1</h3>
+                        <p>休闲小游戏占位</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                    <a class="tool-card" href="#">
+                        <h3>游戏位 2</h3>
+                        <p>益智小游戏占位</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                    <a class="tool-card" href="#">
+                        <h3>游戏位 3</h3>
+                        <p>更多游戏占位</p>
+                        <span class="badge">待开发</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="view" data-view="resources">
+                <div class="subtabs">
+                    <button class="subtab active" type="button">全部</button>
+                    <button class="subtab" type="button">文档</button>
+                    <button class="subtab" type="button">素材</button>
+                    <button class="subtab" type="button">教程</button>
+                </div>
+                <div class="view-body">
+                    <div class="carousel">
+                        <img src="../../media/upload/resource/carousel_image.png" alt="轮播图占位">
+                    </div>
+                    <div class="resource-list">
+                        <a class="resource-item" href="../resources/bear/bear.html">
+                            <img src="../../media/upload/resource/1.png" alt="内容封面">
+                            <div class="resource-text">
+                                <h3>贝爷资料页（示例）</h3>
+                                <p>已有内容页，点击可直接查看</p>
+                            </div>
+                        </a>
+                        <a class="resource-item" href="#">
+                            <img src="../../media/upload/resource/1.png" alt="内容封面">
+                            <div class="resource-text">
+                                <h3>内容标题 2</h3>
+                                <p>资源简介占位</p>
+                            </div>
+                        </a>
+                        <a class="resource-item" href="#">
+                            <img src="../../media/upload/resource/1.png" alt="内容封面">
+                            <div class="resource-text">
+                                <h3>内容标题 3</h3>
+                                <p>资源简介占位</p>
+                            </div>
+                        </a>
+                        <a class="resource-item" href="#">
+                            <img src="../../media/upload/resource/1.png" alt="内容封面">
+                            <div class="resource-text">
+                                <h3>内容标题 4</h3>
+                                <p>资源简介占位</p>
+                            </div>
+                        </a>
+                        <a class="resource-item" href="#">
+                            <img src="../../media/upload/resource/1.png" alt="内容封面">
+                            <div class="resource-text">
+                                <h3>内容标题 5</h3>
+                                <p>资源简介占位</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 7/8. 右侧常驻：赞赏与站点统计 -->
+        <aside class="sidebar">
+            <section class="panel sponsor-panel">
+                <h2 class="panel-title">赞赏支持</h2>
+                <img class="sponsor-img" src="../../media/image/resource/sponsor.jpg" alt="赞赏">
+                <p class="sponsor-tip">请站长喝奶茶</p>
+                <div class="sponsor-actions">
+                    <a class="btn" href="#">微信赞赏码</a>
+                    <a class="btn" href="#">爱发电</a>
+                </div>
+            </section>
+
+            <section class="panel stats-panel">
+                <h2 class="panel-title">站点概况</h2>
+                <ul class="stats-list">
+                    <li><span>服务器剩余</span><b>-- 天</b></li>
+                    <li><span>累计访问</span><b>-- 次</b></li>
+                    <li><span>当前在线</span><b>-- 人</b></li>
+                </ul>
+                <div class="chart">
+                    <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-label="访问量折线图占位">
+                        <polyline points="0,60 40,45 80,52 120,30 160,38 200,20 240,28 280,12" />
+                    </svg>
+                </div>
+                <ul class="entry-stats">
+                    <li><span>基础介绍</span><b>--</b></li>
+                    <li><span>在线工具</span><b>--</b></li>
+                    <li><span>在线游戏</span><b>--</b></li>
+                    <li><span>资源分享</span><b>--</b></li>
+                </ul>
+            </section>
+        </aside>
+    </main>
+
+    <script src="./index.js"></script>
 </body>
-
-
 </html>
