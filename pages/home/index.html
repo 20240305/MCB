@@ -87,57 +87,68 @@
 
             <div class="view" data-view="tools">
                 <div class="subtabs">
-                    <button class="subtab active" type="button">文本工具</button>
-                    <button class="subtab" type="button">图片工具</button>
-                    <button class="subtab" type="button">开发工具</button>
-                    <button class="subtab" type="button">其他</button>
+                    <button class="subtab active" type="button" data-tool="leaf-wall">留言湖</button>
+                    <button class="subtab" type="button" data-tool="json">JSON 格式化</button>
+                    <button class="subtab" type="button" data-tool="base64">Base64 编解码</button>
+                    <button class="subtab" type="button" data-tool="timestamp">时间戳转换</button>
+                    <button class="subtab" type="button" data-tool="image">图片压缩</button>
                 </div>
-                <div class="view-body card-grid">
-                    <a class="tool-card" href="#">
-                        <h3>JSON 格式化</h3>
-                        <p>格式化、压缩与校验 JSON</p>
-                        <span class="badge">待开发</span>
-                    </a>
-                    <a class="tool-card" href="#">
-                        <h3>Base64 编解码</h3>
-                        <p>文本与 Base64 互转</p>
-                        <span class="badge">待开发</span>
-                    </a>
-                    <a class="tool-card" href="#">
-                        <h3>时间戳转换</h3>
-                        <p>时间戳与日期时间互转</p>
-                        <span class="badge">待开发</span>
-                    </a>
-                    <a class="tool-card" href="#">
-                        <h3>图片压缩</h3>
-                        <p>本地压缩，不上传服务器</p>
-                        <span class="badge">待开发</span>
-                    </a>
+                <div class="view-body">
+                    <div class="tool-panel is-active" data-tool="leaf-wall">
+                        <iframe class="tool-frame" src="../tools/leaf-wall/index.html?embed=1" title="留言湖" loading="lazy"></iframe>
+                    </div>
+                    <div class="tool-panel" data-tool="json">
+                        <div class="placeholder-card">
+                            <h2>JSON 格式化</h2>
+                            <p>格式化、压缩与校验 JSON，待开发。</p>
+                        </div>
+                    </div>
+                    <div class="tool-panel" data-tool="base64">
+                        <div class="placeholder-card">
+                            <h2>Base64 编解码</h2>
+                            <p>文本与 Base64 互转，待开发。</p>
+                        </div>
+                    </div>
+                    <div class="tool-panel" data-tool="timestamp">
+                        <div class="placeholder-card">
+                            <h2>时间戳转换</h2>
+                            <p>时间戳与日期时间互转，待开发。</p>
+                        </div>
+                    </div>
+                    <div class="tool-panel" data-tool="image">
+                        <div class="placeholder-card">
+                            <h2>图片压缩</h2>
+                            <p>本地压缩，不上传服务器，待开发。</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="view" data-view="games">
                 <div class="subtabs">
-                    <button class="subtab active" type="button">休闲</button>
-                    <button class="subtab" type="button">益智</button>
-                    <button class="subtab" type="button">其他</button>
+                    <button class="subtab active" type="button" data-tool="game-1">游戏位 1</button>
+                    <button class="subtab" type="button" data-tool="game-2">游戏位 2</button>
+                    <button class="subtab" type="button" data-tool="game-3">游戏位 3</button>
                 </div>
-                <div class="view-body card-grid">
-                    <a class="tool-card" href="#">
-                        <h3>游戏位 1</h3>
-                        <p>休闲小游戏占位</p>
-                        <span class="badge">待开发</span>
-                    </a>
-                    <a class="tool-card" href="#">
-                        <h3>游戏位 2</h3>
-                        <p>益智小游戏占位</p>
-                        <span class="badge">待开发</span>
-                    </a>
-                    <a class="tool-card" href="#">
-                        <h3>游戏位 3</h3>
-                        <p>更多游戏占位</p>
-                        <span class="badge">待开发</span>
-                    </a>
+                <div class="view-body">
+                    <div class="tool-panel is-active" data-tool="game-1">
+                        <div class="placeholder-card">
+                            <h2>游戏位 1</h2>
+                            <p>第一个小游戏占位，待开发。</p>
+                        </div>
+                    </div>
+                    <div class="tool-panel" data-tool="game-2">
+                        <div class="placeholder-card">
+                            <h2>游戏位 2</h2>
+                            <p>第二个小游戏占位，待开发。</p>
+                        </div>
+                    </div>
+                    <div class="tool-panel" data-tool="game-3">
+                        <div class="placeholder-card">
+                            <h2>游戏位 3</h2>
+                            <p>第三个小游戏占位，待开发。</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 

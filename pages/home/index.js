@@ -81,7 +81,7 @@
         }
     }
 
-    // 子分支：暂只做选中态，内容后续补充
+    // 基础介绍切换子面板；在线工具、在线游戏直接切换对应的工具/游戏
     document.querySelectorAll('.subtabs').forEach(function (group) {
         group.addEventListener('click', function (event) {
             const button = event.target.closest('.subtab');
@@ -91,12 +91,20 @@
             });
             button.classList.add('active');
 
-            // 有对应子面板时切换显示，没有则只保留选中态
-            const sub = button.dataset.sub;
             const view = group.closest('.view');
-            if (sub && view) {
+            if (!view) return;
+
+            const sub = button.dataset.sub;
+            if (sub) {
                 view.querySelectorAll('.subpanel').forEach(function (panel) {
                     panel.classList.toggle('is-active', panel.dataset.sub === sub);
+                });
+            }
+
+            const tool = button.dataset.tool;
+            if (tool) {
+                view.querySelectorAll('.tool-panel').forEach(function (panel) {
+                    panel.classList.toggle('is-active', panel.dataset.tool === tool);
                 });
             }
         });
