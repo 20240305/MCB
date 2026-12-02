@@ -2,10 +2,120 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=./pages/home/index.html">
-    <title>MCB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCB · 正在进入</title>
+    <link rel="icon" href="./media/image/resource/resource_logo.jpg">
+    <noscript><meta http-equiv="refresh" content="3; url=./pages/home/index.html"></noscript>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background-color: #1b1c1f;
+            background-image: radial-gradient(circle at 50% 30%, #2a2c31 0%, #1b1c1f 60%);
+            color: #e6ebef;
+            font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+        }
+
+        .logo {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 30px rgba(0, 0, 0, 0.45);
+            animation: breathe 2.4s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.06);
+                opacity: 1;
+            }
+        }
+
+        .title {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .progress {
+            width: 220px;
+            height: 4px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            border-radius: 999px;
+            background-color: #F04494;
+            animation: fill 2.4s ease forwards;
+        }
+
+        @keyframes fill {
+            0% {
+                width: 0;
+            }
+            70% {
+                width: 82%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+
+        .tip {
+            margin: 0;
+            font-size: 13px;
+            color: #868889;
+        }
+
+        .fallback {
+            color: #F04494;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .fallback:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
 <body>
-    <a href="./pages/home/index.html">进入 MCB</a>
+    <img class="logo" src="./media/image/resource/resource_logo.jpg" alt="MCB">
+    <h1 class="title">MCB</h1>
+    <div class="progress" aria-hidden="true">
+        <div class="progress-bar"></div>
+    </div>
+    <p class="tip">正在进入，请稍候…</p>
+    <a class="fallback" href="./pages/home/index.html">没有自动跳转？点击进入</a>
+
+    <script>
+        setTimeout(function () {
+            location.replace('./pages/home/index.html');
+        }, 2600);
+    </script>
 </body>
 </html>
