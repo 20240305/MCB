@@ -1,7 +1,10 @@
 (function () {
     'use strict';
 
-    var STORAGE_KEY = 'mcb_leaf_wall_v1';
+    // 本地开发指向本机后端；部署后改成实际后端地址（如 https://api.你的域名.com/api）
+    var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+        ? 'http://localhost:3000/api'
+        : 'https://api.example.com/api';
 
     var el = {
         topicList: document.getElementById('topicList'),
@@ -37,10 +40,6 @@
 
     /* ---------------- 工具函数 ---------------- */
 
-    function uid(prefix) {
-        return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    }
-
     function escapeHTML(value) {
         return String(value).replace(/[&<>"']/g, function (ch) {
             return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
@@ -64,10 +63,6 @@
         return null;
     }
 
-    function authorOf(author) {
-        return author || null;
-    }
-
     function nameOf(author) {
         return author && author.nickname ? author.nickname : '匿名用户';
     }
@@ -79,156 +74,48 @@
         return '<span class="avatar">匿</span>';
     }
 
-    /* ---------------- 数据层（当前用 localStorage，后续可换成后端接口） ---------------- */
+    /* ---------------- 数据层：Node + SQLite 接口 ---------------- */
 
-    function readStore() {
-        try {
-            var raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return null;
-            var data = JSON.parse(raw);
-            if (!data || !Array.isArray(data.topics)) return null;
-            return data;
-        } catch (error) {
-            return null;
-        }
-    }
-
-    function writeStore(data) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        } catch (error) {
-            // 存储不可用时只在当前会话内生效
-        }
-    }
-
-    function seedIfEmpty() {
-        if (readStore()) return;
-        var now = Date.now();
-        var demoUser = {
-            id: 'demo',
-            nickname: 'MCB',
-            avatar: '../../../media/image/resource/resource_logo.jpg'
-        };
-        writeStore({
-            topics: [
-                { id: 't_weather', title: '今天的天气', createdAt: now - 3600000 },
-                { id: 't_code', title: '编程求助', createdAt: now - 7200000 }
-            ],
-            posts: [
-                {
-                    id: 'p_1',
-                    topicId: 't_weather',
-                    content: '今天的云像被打翻的牛奶，铺了半个天空。',
-                    author: null,
-                    createdAt: now - 2400000
-                },
-                {
-                    id: 'p_2',
-                    topicId: 't_weather',
-                    content: '我在公司楼下晒了十分钟太阳，风是凉的，光很暖。',
-                    author: demoUser,
-                    createdAt: now - 1800000
-                },
-                {
-                    id: 'p_3',
-                    topicId: 't_code',
-                    content: 'JS 里 ?? 和 || 到底什么时候用？总感觉两者差不多。',
-                    author: null,
-                    createdAt: now - 1500000
-                },
-                {
-                    id: 'p_4',
-                    topicId: 't_code',
-                    content: '建议先看空值合并的语义区别，再决定用哪个。',
-                    author: demoUser,
-                    createdAt: now - 900000
+    function request(path, options) {
+        var config = Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {});
+        return fetch(API_BASE + path, config).then(function (res) {
+            return res.json().catch(function () { return null; }).then(function (data) {
+                if (!res.ok) {
+                    throw new Error(data && data.error ? data.error : '请求失败');
                 }
-            ],
-            replies: [
-                {
-                    id: 'r_1',
-                    postId: 'p_3',
-                    content: '两者对 0 和空字符串的判断不同，?? 只看 null 和 undefined。',
-                    author: null,
-                    createdAt: now - 600000
-                },
-                {
-                    id: 'r_2',
-                    postId: 'p_3',
-                    content: '刚试了 ??= 也很方便。',
-                    author: null,
-                    createdAt: now - 300000
-                }
-            ]
+                return data;
+            });
         });
     }
 
-    /**
-     * 以后接后端时，只需要把这些方法内部换成 fetch('/api/...')，
-     * 页面渲染逻辑不用动。
-     */
     var api = {
         listTopics: function () {
-            return Promise.resolve(readStore().topics);
+            return request('/topics');
         },
         createTopic: function (title) {
-            var data = readStore();
-            var topic = { id: uid('t'), title: title, createdAt: Date.now() };
-            data.topics.push(topic);
-            writeStore(data);
-            return Promise.resolve(topic);
+            return request('/topics', { method: 'POST', body: JSON.stringify({ title: title }) });
         },
         listPosts: function (topicId) {
-            return Promise.resolve(readStore().posts.filter(function (post) {
-                return post.topicId === topicId;
-            }));
+            return request('/topics/' + encodeURIComponent(topicId) + '/posts');
         },
-        createPost: function (topicId, content, author) {
-            var data = readStore();
-            var post = {
-                id: uid('p'),
-                topicId: topicId,
-                content: content,
-                author: authorOf(author),
-                createdAt: Date.now()
-            };
-            data.posts.push(post);
-            writeStore(data);
-            return Promise.resolve(post);
+        createPost: function (topicId, content) {
+            return request('/topics/' + encodeURIComponent(topicId) + '/posts', {
+                method: 'POST',
+                body: JSON.stringify({ content: content })
+            });
         },
         listReplies: function (postId) {
-            return Promise.resolve(readStore().replies.filter(function (reply) {
-                return reply.postId === postId;
-            }));
+            return request('/posts/' + encodeURIComponent(postId) + '/replies');
         },
-        createReply: function (postId, content, author) {
-            var data = readStore();
-            var reply = {
-                id: uid('r'),
-                postId: postId,
-                content: content,
-                author: authorOf(author),
-                createdAt: Date.now()
-            };
-            data.replies.push(reply);
-            writeStore(data);
-            return Promise.resolve(reply);
+        createReply: function (postId, content) {
+            return request('/posts/' + encodeURIComponent(postId) + '/replies', {
+                method: 'POST',
+                body: JSON.stringify({ content: content })
+            });
         },
         listNotifications: function (userId) {
             if (!userId) return Promise.resolve([]);
-            var data = readStore();
-            return Promise.resolve(data.posts.filter(function (post) {
-                return post.author && post.author.id === userId;
-            }).map(function (post) {
-                var replies = data.replies.filter(function (reply) {
-                    return reply.postId === post.id;
-                });
-                if (!replies.length) return null;
-                var topic = data.topics.find(function (item) {
-                    return item.id === post.topicId;
-                });
-                return { topic: topic, post: post, replies: replies };
-            }).filter(Boolean));
+            return request('/notifications');
         }
     };
 
@@ -250,9 +137,10 @@
     }
 
     function replyCountOf(postId) {
-        return state.replies.filter(function (reply) {
-            return reply.postId === postId;
-        }).length;
+        var post = state.posts.find(function (item) {
+            return item.id === postId;
+        });
+        return post ? (post.replyCount || 0) : 0;
     }
 
     function leafHTML(post) {
@@ -276,7 +164,7 @@
             var seed = index * 13 + state.refreshTick * 7;
             var jitterX = (Math.sin(seed) + 1) / 2 * 8;
             var jitterY = (Math.cos(seed * 1.7) + 1) / 2 * 8;
-            post.__x = 12 + (col + 0.5) * (76 / cols) - 38 / cols * 0 + jitterX * 0.4;
+            post.__x = 12 + (col + 0.5) * (76 / cols) + jitterX * 0.4;
             post.__y = 16 + (row + 0.5) * (68 / rows) + jitterY * 0.3;
             post.__tilt = Math.round(Math.sin(seed * 2.3) * 6);
             post.__delay = ((seed % 10) / 5).toFixed(1);
@@ -305,9 +193,7 @@
     }
 
     function renderReplyList() {
-        var replies = state.replies.filter(function (reply) {
-            return reply.postId === state.activePostId;
-        });
+        var replies = state.replies;
         el.replyCount.textContent = String(replies.length);
         if (!replies.length) {
             el.replyList.innerHTML = '<p class="reply-empty">还没有人追问，来问第一句吧。</p>';
@@ -358,44 +244,54 @@
                         return '<div class="notify-reply">└ ' + escapeHTML(reply.content) + '</div>';
                     }).join('');
             }).join('');
+        }).catch(function (error) {
+            console.error(error);
         });
     }
 
     /* ---------------- 交互 ---------------- */
 
+    function showError(error) {
+        console.error(error);
+        el.pondHint.hidden = false;
+        el.pondHint.textContent = '无法连接后端：' + (error && error.message ? error.message : '请先启动 mcb-server');
+    }
+
     function selectTopic(topicId) {
         state.topicId = topicId;
         renderTopics();
-        Promise.all([api.listPosts(topicId), refreshReplies()]).then(function (result) {
-            state.posts = result[0];
+        api.listPosts(topicId).then(function (posts) {
+            state.posts = posts;
             renderPosts(false);
-        });
-    }
-
-    function refreshReplies() {
-        var data = readStore();
-        state.replies = data ? data.replies : [];
-        return Promise.resolve();
+        }).catch(showError);
     }
 
     function openDialog(postId) {
         state.activePostId = postId;
+        state.replies = [];
         el.postDialog.hidden = false;
         renderDialogPost();
         renderReplyList();
         el.replyContent.value = '';
         el.replyContent.focus();
+
+        api.listReplies(postId).then(function (replies) {
+            if (state.activePostId !== postId) return;
+            state.replies = replies;
+            renderReplyList();
+        }).catch(showError);
     }
 
     function closeDialog() {
         el.postDialog.hidden = true;
         state.activePostId = null;
+        state.replies = [];
     }
 
     function bindEvents() {
         el.topicList.addEventListener('click', function (event) {
             var chip = event.target.closest('.topic-chip');
-            if (chip) selectTopic(chip.dataset.topic);
+            if (chip) selectTopic(Number(chip.dataset.topic) || chip.dataset.topic);
         });
 
         el.topicForm.addEventListener('submit', function (event) {
@@ -403,32 +299,28 @@
             var title = el.topicTitle.value.trim();
             if (!title) return;
             api.createTopic(title).then(function (topic) {
+                el.topicTitle.value = '';
                 return api.listTopics().then(function (topics) {
                     state.topics = topics;
-                    el.topicTitle.value = '';
                     selectTopic(topic.id);
                 });
-            });
+            }).catch(showError);
         });
 
         el.postForm.addEventListener('submit', function (event) {
             event.preventDefault();
             var content = el.postContent.value.trim();
             if (!content || !state.topicId) return;
-            api.createPost(state.topicId, content, getCurrentUser()).then(function () {
+            api.createPost(state.topicId, content).then(function (post) {
                 el.postContent.value = '';
-                return refreshReplies();
-            }).then(function () {
-                return api.listPosts(state.topicId);
-            }).then(function (posts) {
-                state.posts = posts;
+                state.posts.push(post);
                 renderPosts(true);
-            });
+            }).catch(showError);
         });
 
         el.pond.addEventListener('click', function (event) {
             var leaf = event.target.closest('.leaf');
-            if (leaf) openDialog(leaf.dataset.post);
+            if (leaf) openDialog(Number(leaf.dataset.post) || leaf.dataset.post);
         });
 
         el.dialogClose.addEventListener('click', closeDialog);
@@ -443,14 +335,18 @@
             event.preventDefault();
             var content = el.replyContent.value.trim();
             if (!content || !state.activePostId) return;
-            api.createReply(state.activePostId, content, getCurrentUser()).then(function () {
+            var postId = state.activePostId;
+            api.createReply(postId, content).then(function (reply) {
                 el.replyContent.value = '';
-                return refreshReplies();
-            }).then(function () {
+                state.replies.push(reply);
+                var post = state.posts.find(function (item) {
+                    return item.id === postId;
+                });
+                if (post) post.replyCount = (post.replyCount || 0) + 1;
                 renderReplyList();
                 renderPosts(false);
                 renderNotifications();
-            });
+            }).catch(showError);
         });
 
         el.refreshBtn.addEventListener('click', function () {
@@ -458,11 +354,9 @@
             Promise.all([api.listTopics(), api.listPosts(state.topicId)]).then(function (result) {
                 state.topics = result[0];
                 state.posts = result[1];
-                return refreshReplies();
-            }).then(function () {
                 renderTopics();
                 renderPosts(false);
-            });
+            }).catch(showError);
         });
 
         el.notifyBtn.addEventListener('click', function () {
@@ -481,19 +375,20 @@
         if (new URLSearchParams(location.search).get('embed') === '1') {
             document.body.classList.add('is-embed');
         }
-        seedIfEmpty();
-        var data = readStore();
-        state.topics = data.topics;
-        state.replies = data.replies;
-        renderTopics();
         renderIdentity();
+        renderTopics();
 
-        var defaultTopic = state.topics[0];
-        if (defaultTopic) {
-            selectTopic(defaultTopic.id);
-        } else {
-            renderPosts(false);
-        }
+        api.listTopics().then(function (topics) {
+            state.topics = topics;
+            renderTopics();
+            if (state.topics.length) {
+                selectTopic(state.topics[0].id);
+            } else {
+                renderPosts(false);
+                el.pondHint.hidden = false;
+                el.pondHint.textContent = '还没有话题，先在右上角建立一个';
+            }
+        }).catch(showError);
 
         bindEvents();
     }
