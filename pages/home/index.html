@@ -69,17 +69,21 @@
 
             <div class="view" data-view="about">
                 <div class="subtabs">
-                    <button class="subtab active" type="button">自我介绍</button>
-                    <button class="subtab" type="button">网站介绍</button>
+                    <button class="subtab active" type="button" data-sub="intro">自我介绍</button>
+                    <button class="subtab" type="button" data-sub="site">网站介绍</button>
                 </div>
                 <div class="view-body">
-                    <div class="placeholder-card">
-                        <h2>自我介绍</h2>
-                        <p>这里放站长的自我介绍内容，待补充。</p>
+                    <div class="subpanel is-active" data-sub="intro">
+                        <div class="placeholder-card">
+                            <h2>自我介绍</h2>
+                            <p>这里放站长的自我介绍内容，待补充。</p>
+                        </div>
                     </div>
-                    <div class="placeholder-card">
-                        <h2>网站介绍</h2>
-                        <p>MCB 是一个个人站点，包含基础介绍、在线工具、在线游戏、资源分享四个入口。</p>
+                    <div class="subpanel" data-sub="site">
+                        <div class="placeholder-card">
+                            <h2>网站介绍</h2>
+                            <p>MCB 是一个个人站点，包含基础介绍、在线工具、在线游戏、资源分享四个入口。</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -148,9 +152,6 @@
                     <button class="subtab" type="button">教程</button>
                 </div>
                 <div class="view-body">
-                    <div class="carousel">
-                        <img src="../../media/upload/resource/carousel_image.png" alt="轮播图占位">
-                    </div>
                     <div class="resource-list">
                         <a class="resource-item" href="../resources/bear/bear.html">
                             <img src="../../media/upload/resource/1.png" alt="内容封面">

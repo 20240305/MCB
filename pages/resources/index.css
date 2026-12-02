@@ -136,45 +136,6 @@ div.navigation div.sponsor{
     visibility: visible; /* 悬停时可见 */
     opacity: 1; /* 悬停时不透明 */
 }
-/* ---------------轮播图区域---------------------- */
-.carousel-container{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 400px;
-    margin: 30px;
-}
-.carousel-container > div:nth-child(2){
-    width: 1500px;
-    height: 400px;    
-    display:flex;
-    justify-content: center;
-    align-items: center;
-    background-image: url("../../media/upload/resource/carousel_image.png");
-    background-size: contain;
-    background-position: center;
-    border-radius: 10px;
-}
-.carousel-container > div:nth-child(1){
-    background-image: url("../../media/image/resource/button.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
-    transform: rotate(-90deg);
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-}
-.carousel-container > div:nth-child(3){
-    background-image: url("../../media/image/resource/button.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: center;
-    transform: rotate(90deg);
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-}
 /* ----------------资源主要内容区域---------------- */
 /* ----------------------左边---------------------- */
 div.main_content{

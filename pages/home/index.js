@@ -36,6 +36,15 @@
                 item.classList.remove('active');
             });
             button.classList.add('active');
+
+            // 有对应子面板时切换显示，没有则只保留选中态
+            const sub = button.dataset.sub;
+            const view = group.closest('.view');
+            if (sub && view) {
+                view.querySelectorAll('.subpanel').forEach(function (panel) {
+                    panel.classList.toggle('is-active', panel.dataset.sub === sub);
+                });
+            }
         });
     });
 })();
