@@ -5,6 +5,6 @@
     <title>to_MCB</title>
 </head>
 <body>
-    <a href="./pages/index/index.html">click me</a>
+    <a href="./pages/home/index.html">click me</a>
 </body>
 </html>

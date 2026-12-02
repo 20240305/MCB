@@ -193,7 +193,7 @@ div.sort a{
     margin: 5px 10px;
 }
 div.sort a:hover{
-    color: #F04494;
+    color:#F04494;
     opacity: 0.8;
     transition: 0.3s;
 }
@@ -291,5 +291,3 @@ div.right div.sponsor img{
     opacity: 0.8;
 
 }
-
-
