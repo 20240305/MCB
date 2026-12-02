@@ -55,7 +55,7 @@ a {
     margin: 0;
     padding: 0;
     list-style: none;
-    animation: announce-scroll 12s linear infinite;
+    transition: transform 0.6s ease;
 }
 
 .announcement-track li {
@@ -65,15 +65,6 @@ a {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-@keyframes announce-scroll {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(-50%);
-    }
 }
 
 /* ---------- 2/3/4. 头部 ---------- */

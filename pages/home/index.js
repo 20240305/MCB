@@ -27,6 +27,34 @@
         if (placeholder) event.preventDefault();
     });
 
+    // 公告：定时翻页，翻页过程平滑过渡
+    const announceTrack = document.querySelector('.announcement-track');
+    if (announceTrack && announceTrack.children.length > 1) {
+        const originals = Array.from(announceTrack.children);
+        // 复制一份，便于从最后一条平滑翻回第一条
+        originals.forEach(function (item) {
+            announceTrack.appendChild(item.cloneNode(true));
+        });
+        const count = originals.length;
+        const step = originals[0].offsetHeight;
+        let index = 0;
+
+        setInterval(function () {
+            index += 1;
+            announceTrack.style.transform = 'translateY(-' + index * step + 'px)';
+            if (index === count) {
+                // 翻到复制的第一条后，无动画复位
+                setTimeout(function () {
+                    announceTrack.style.transition = 'none';
+                    announceTrack.style.transform = 'translateY(0)';
+                    void announceTrack.offsetHeight;
+                    announceTrack.style.transition = '';
+                    index = 0;
+                }, 650);
+            }
+        }, 3000);
+    }
+
     // 子分支：暂只做选中态，内容后续补充
     document.querySelectorAll('.subtabs').forEach(function (group) {
         group.addEventListener('click', function (event) {
