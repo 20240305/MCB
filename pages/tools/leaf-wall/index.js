@@ -4,7 +4,7 @@
     // 本地开发指向本机后端；部署后改成实际后端地址（如 https://api.你的域名.com/api）
     var API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
         ? 'http://localhost:3000/api'
-        : 'https://api.example.com/api';
+        : 'https://api.maochi.online/api';
 
     var el = {
         topicList: document.getElementById('topicList'),
